@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>VoiceScribe AI</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body data-theme="dark" data-onboarding="true"><canvas id="water" aria-hidden="true"></canvas>
+    <div class="veil"></div>
+    <header id="header" hidden><span class="brand">≋ VoiceScribe <small>AI</small></span><button data-go="settings"
+            aria-label="Settings">⚙</button></header>
+    <main id="app">
+        <section id="splash" class="screen center">
+            <div class="brand">≋ VoiceScribe <small>AI</small></div>
+            <p>LISTEN. UNDERSTAND. ACT.</p><button data-go="welcome">Continue</button>
+        </section>
+        <section id="welcome" class="screen center" hidden>
+            <div class="brand">≋ VoiceScribe <small>AI</small></div><canvas id="core" width="640" height="540"
+                aria-label="Animated metallic audio sculpture"></canvas>
+            <h1>Every word.<br><em>More meaning.</em></h1>
+            <p>Be present in the conversation.<br>We'll take care of the rest.</p><button class="primary"
+                data-go="login">Get started ↗</button>
+        </section>
+        <section id="login" class="screen" hidden><button data-go="welcome">← Back</button>
+            <div class="brand">≋ VoiceScribe <small>AI</small></div>
+            <h1 id="auth-title">Welcome <em>back.</em></h1>
+            <p>Authentication is not connected. Use the local workspace to try the extension.</p>
+            <form id="auth"><label>Email<input type="email" autocomplete="email" required></label><label>Password<input
+                        type="password" autocomplete="current-password" required></label><button
+                    class="primary">Continue</button></form>
+            <div class="actions"><button id="signup">Sign up</button><button id="reset">Forgot password</button></div>
+            <p id="auth-status" role="status">Do not enter a real password in this prototype.</p><button
+                data-go="setup">Continue to local workspace ↗</button>
+        </section>
+        <section id="setup" class="screen" hidden><button data-go="login">← Back</button>
+            <h1>Make it <em>yours.</em></h1>
+            <article>
+                <h2>Microphone access</h2>
+                <p>Allow access to capture your voice. The meeting tab must be shared with audio to capture teammates.
+                </p><button id="mic-test">Check microphone</button>
+                <p id="mic-status" role="status"></p>
+            </article>
+            <article>
+                <h2>Recording consent</h2><label class="check"><input id="consent" type="checkbox"> I will inform
+                    participants and obtain any required consent before recording.</label>
+            </article><button class="primary" id="setup-next">Open dashboard ↗</button>
+        </section>
+        <section id="dashboard" class="screen" hidden>
+            <p class="eyebrow">YOUR WORKSPACE</p>
+            <h1 id="greeting">Welcome back.</h1><em>Make every word count.</em>
+            <article>
+                <h2>Appearance</h2>
+                <div class="themes"></div>
+            </article>
+            <article class="center">
+                <div class="orb">◉</div>
+                <h2>Ready to listen.</h2>
+                <p>Capture your next meaningful conversation.</p><button class="primary" data-go="live">Start recording
+                    ↗</button>
+            </article>
+            <div class="stats">
+                <article><strong id="meeting-count">0</strong>
+                    <p>Meetings</p>
+                </article>
+                <article><strong id="task-count">0</strong>
+                    <p>Pending tasks</p>
+                </article>
+            </div>
+            <h2>Recent meetings</h2>
+            <div id="recent"></div>
+        </section>
+        <section id="live" class="screen" hidden>
+            <p class="eyebrow">LIVE MEETING</p>
+            <h1>Stay <em>present.</em></h1>
+            <article class="center">
+                <div class="orb" id="record-dot">◉</div><strong id="timer">00:00:00</strong>
+                <p id="record-status" role="status">Ready. Share the meeting tab with audio.</p><label>Meeting
+                    title<input id="meeting-title" placeholder="Team meeting"></label><label class="check"><input
+                        type="checkbox" id="live-consent"> Participants have been informed and required consent
+                    obtained.</label><button class="primary" id="record-start">Start capture</button>
+                <div class="actions"><button id="record-pause" disabled>Pause</button><button id="record-stop"
+                        disabled>Stop</button></div>
+                <p>Pause stops saving audio; microphone capture is separate from Meet mute. Use the microphone toggle
+                    below to control your recorded voice.</p><button id="mic-toggle" disabled>Mute recorded
+                    microphone</button>
+            </article>
+        </section>
+        <section id="processing" class="screen" hidden>
+            <h1>From words<br><em>to meaning.</em></h1>
+            <article>
+                <h2 id="processing-title">Recording ready</h2>
+                <p id="processing-status" role="status">Your recording is available for download. AI processing is not
+                    connected yet.</p><button id="download-audio">Download recording</button><button class="primary"
+                    id="open-insights">Open meeting notes</button>
+            </article>
+        </section>
+        <section id="insights" class="screen" hidden>
+            <h1>Meeting <em>insights.</em></h1>
+            <p id="insight-title"></p>
+            <p>Enter notes manually until the AI backend is connected.</p>
+            <form id="notes-form"><label>Summary<textarea id="summary"
+                        rows="5"></textarea></label><label>Decisions<textarea id="decisions"
+                        rows="4"></textarea></label><label>Action items<textarea id="actions"
+                        rows="4"></textarea></label><label>Transcript<textarea id="transcript"
+                        rows="6"></textarea></label><button class="primary">Save notes</button></form>
+        </section>
+        <section id="history" class="screen" hidden>
+            <h1>Meeting <em>history.</em></h1><input id="search" type="search" placeholder="Search meetings"><select
+                id="history-filter">
+                <option value="all">All meetings</option>
+                <option value="notes">With notes</option>
+                <option value="empty">Without notes</option>
+            </select>
+            <div id="history-list"></div>
+        </section>
+        <section id="tasks" class="screen" hidden>
+            <h1>Tasks &amp; <em>deadlines.</em></h1>
+            <form id="task-form"><label>Task<input id="task-title" required></label><label>Assignee<input
+                        id="assignee"></label><label>Deadline<input id="deadline"
+                        type="date"></label><label>Priority<select id="priority">
+                        <option>Normal</option>
+                        <option>High</option>
+                        <option>Low</option>
+                    </select></label><button class="primary">Add task</button></form><select id="task-filter">
+                <option value="all">All tasks</option>
+                <option value="pending">Pending</option>
+                <option value="done">Completed</option>
+            </select>
+            <div id="task-list"></div>
+        </section>
+        <section id="details" class="screen" hidden><button data-go="history">← History</button>
+            <h1 id="detail-title">Meeting details</h1>
+            <div id="detail-content"></div>
+            <div class="actions"><button id="copy-notes">Copy notes</button><button id="download-notes">Download
+                    notes</button></div><button class="primary" id="edit-notes">Edit notes</button><button
+                id="delete-meeting">Delete meeting</button>
+            <p id="detail-status" role="status"></p>
+        </section>
+        <section id="settings" class="screen" hidden>
+            <h1>Your <em>preferences.</em></h1>
+            <article>
+                <h2>Local profile</h2><label>Display name<input id="profile-name"
+                        placeholder="Your name"></label><button id="save-profile">Save name</button>
+            </article>
+            <article>
+                <h2>Appearance</h2>
+                <div class="themes"></div><label class="check"><input id="animations" type="checkbox"> Background
+                    animations</label>
+            </article>
+            <article>
+                <h2>Privacy &amp; permissions</h2>
+                <p>Notes and tasks are stored locally in this browser. Recordings are kept in memory until downloaded.
+                    No audio is sent to an AI service in this version.</p><button id="logout">Return to welcome</button>
+            </article>
+            <p id="settings-status" role="status"></p>
+        </section>
+    </main>
+    <nav id="nav" hidden><button data-go="dashboard">⌂<span>Home</span></button><button
+            data-go="history">◷<span>Meetings</span></button><button data-go="tasks">☷<span>Tasks</span></button><button
+            data-go="settings">⚙<span>Settings</span></button></nav>
+    <p id="notice" role="status"></p>
+</body>
+
+</html>
