@@ -1,0 +1,46 @@
+# Python virtual environments
+.venv*/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# API keys and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Private meeting data
+backend/recordings/
+backend/transcript.txt
+backend/summary.txt
+
+# Audio and video files
+*.wav
+*.webm
+*.mp3
+*.mp4
+*.m4a
+
+# AI model files
+*.safetensors
+*.pt
+*.onnx
+
+# macOS system files
+.DS_Store
+
+# Editor settings
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
